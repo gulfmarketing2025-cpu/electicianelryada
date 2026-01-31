@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كهربائي شمال الرياض - الريادة | خدمات كهربائية متكاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --primary-dark: #CC5500;
+            --secondary: #003366;
+            --secondary-light: #004C99;
+            --light: #f8f9fa;
+            --dark: #222;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --gradient-blue: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fefefe;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            padding-bottom: 100px; /* مساحة للأزرار الثابتة */
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* تصميم الهيدر المتحرك مع القائمة المنوية */
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+            transition: var(--transition);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.05);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text h1 {
+            color: var(--secondary);
+            font-size: 1.9rem;
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .logo-text p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* قائمة التنقل الرئيسية */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        .main-nav {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .main-nav li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+        
+        .main-nav li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+        
+        .main-nav li a:hover {
+            color: var(--primary);
+        }
+        
+        .main-nav li a:hover:after {
+            width: 100%;
+        }
+        
+        .main-nav li a.active {
+            color: var(--primary);
+        }
+        
+        .main-nav li a.active:after {
+            width: 100%;
+        }
+        
+        /* زر القائمة المنوية للجوال */
+        .menu-toggle {
+            display: none;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .menu-toggle:hover {
+            transform: scale(1.05);
+        }
+        
+        /* أزرار الاتصال في الهيدر */
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+        
+        .btn:hover:before {
+            width: 100%;
+            right: auto;
+            left: 0;
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-call {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.9) 0%, rgba(0, 76, 153, 0.9) 100%);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('1.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-large {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+        }
+        
+        /* قسم الخدمات */
+        .services {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title h2 {
+            color: var(--secondary);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            z-index: 2;
+        }
+        
+        .service-img {
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 30px;
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.2);
+        }
+        
+        .service-content h3 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .service-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+        
+        .service-link:hover {
+            gap: 15px;
+            color: var(--primary-dark);
+        }
+        
+        /* قسم عن الشركة */
+        .about {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-content h2 {
+            color: var(--secondary);
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-content h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .about-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        .about-features {
+            margin: 30px 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-text h4 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            height: 500px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* قسم معرض الأعمال */
+        .gallery {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            height: 300px;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* قسم لماذا تختارنا */
+        .why-choose {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.95) 0%, rgba(0, 76, 153, 0.95) 100%);
+            color: white;
+        }
+        
+        .why-choose .section-title h2 {
+            color: white;
+        }
+        
+        .why-choose .section-title p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .advantage-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .advantage-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+        
+        .advantage-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 25px rgba(255, 107, 0, 0.3);
+        }
+        
+        .advantage-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .advantage-item p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+        }
+        
+        /* قسم الإحصاءات */
+        .stats {
+            padding: 100px 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .stat-item h3 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .stat-item p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        /* قسم مراجعات العملاء */
+        .testimonials {
+            padding: 100px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border-top: 5px solid var(--primary);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 5rem;
+            color: var(--light-gray);
+            font-family: serif;
+            line-height: 1;
+        }
+        
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+        
+        .author-info p {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        /* قسم الأسئلة الشائعة */
+        .faq {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .faq-question {
+            padding: 25px 30px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .faq-question h4 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .faq-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            background-color: #fdfdfd;
+        }
+        
+        .faq-answer.active {
+            padding: 25px 30px;
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        /* قسم الاتصال */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+        }
+        
+        .contact-info h2 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+        
+        .contact-details {
+            margin-top: 40px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 20px;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h4 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .contact-text p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* نموذج الاتصال */
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-heavy);
+            border-top: 5px solid var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* أزرار الاتصال والواتساب الثابتة */
+        .fixed-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 999;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .fixed-btn {
+            padding: 18px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            min-width: 180px;
+        }
+        
+        .fixed-call {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .fixed-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .fixed-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: #111;
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--primary);
+        }
+        
+        .footer-logo p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-services h4, .footer-contact h4 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-services h4:after, .footer-contact h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient);
+        }
+        
+        .footer-services ul {
+            list-style: none;
+        }
+        
+        .footer-services ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-services ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-services ul li a:hover {
+            color: var(--primary);
+            padding-right: 10px;
+        }
+        
+        .footer-services ul li a i {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .footer-contact p {
+            color: #aaa;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .footer-contact i {
+            color: var(--primary);
+            width: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        .design-credit {
+            text-align: center;
+            margin-top: 10px;
+            color: #777;
+        }
+        
+        .design-credit a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* تأثيرات الظهور عند التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 1200px) {
+            .services-grid, .gallery-grid, .advantages-grid, .testimonials-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .about-image {
+                height: 400px;
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+                border-radius: 0 0 20px 20px;
+                z-index: 1000;
+            }
+            
+            .main-nav.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 20px;
+                left: 20px;
+            }
+            
+            .hero {
+                padding-top: 220px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .fixed-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .fixed-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+            
+            .services-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-large {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .about-image {
+                height: 300px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .fixed-buttons {
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+            }
+            
+            .faq-question {
+                padding: 20px;
+            }
+            
+            .faq-question h4 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- أزرار الاتصال والواتساب الثابتة -->
+    <div class="fixed-buttons">
+        <a href="tel:0577274716" class="fixed-btn fixed-call">
+            <i class="fas fa-phone"></i> 0577274716
+        </a>
+        <a href="https://wa.me/966577274716" class="fixed-btn fixed-whatsapp">
+            <i class="fab fa-whatsapp"></i> واتساب
+        </a>
+    </div>
+
+    <!-- الهيدر مع القائمة المنوية -->
+    <header id="header">
+        <div class="container header-container">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>كهربائي <span>شمال الرياض</span></h1>
+                    <p>الريادة في الخدمات الكهربائية</p>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="main-nav" id="mainNav">
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#about">عنّا</a></li>
+                    <li><a href="#gallery">معرض الأعمال</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+                
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container fade-in">
+            <h1>كهربائي شمال الرياض - الريادة</h1>
+            <p>نقدم أفضل الخدمات الكهربائية المتكاملة في شمال الرياض بجودة عالية واحترافية. فريق متخصص وخدمة على مدار الساعة لحل جميع مشاكل الكهرباء بسرعة وكفاءة.</p>
+            <div class="hero-buttons">
+                <a href="tel:0577274716" class="btn btn-call btn-large">
+                    <i class="fas fa-phone"></i> 0577274716
+                </a>
+                <a href="https://wa.me/966577274716" class="btn btn-whatsapp btn-large">
+                    <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>خدماتنا الكهربائية المتكاملة</h2>
+                <p>نقدم مجموعة متكاملة من الخدمات الكهربائية بجودة عالية وأسعار تنافسية، مع ضمان على جميع أعمالنا.</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- خدمة 1 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="1.jpeg" alt="تأسيس كهرباء">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <h3>تأسيس كهرباء</h3>
+                        <p>خدمة تأسيس كهرباء منزلية وتجارية متكاملة، نضمن لك التوصيلات الآمنة والمطابقة للمواصفات القياسية السعودية والدولية.</p>
+                        <a href="tel:0577274716" class="service-link">
+                            <span>اطلب الخدمة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- خدمة 2 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="2.jpeg" alt="تشطيب كهربائي">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <h3>تشطيب كهربائي</h3>
+                        <p>تشطيب كهربائي متكامل للمباني الجديدة والتجديدات، مع الاهتمام بأدق التفاصيل لتحقيق أفضل النتائج الجمالية والوظيفية.</p>
+                        <a href="tel:0577274716" class="service-link">
+                            <span>اطلب الخدمة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- خدمة 3 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="3.jpeg" alt="صيانة عامة">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>صيانة عامة</h3>
+                        <p>صيانة دورية وشاملة للأنظمة الكهربائية في المنازل والمؤسسات، للوقاية من الأعطال والحوادث الكهربائية المحتملة.</p>
+                        <a href="tel:0577274716" class="service-link">
+                            <span>اطلب الخدمة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- خدمة 4 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="4.jpeg" alt="تركيب ثريات">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>تركيب ثريات</h3>
+                        <p>تركيب الثريات بأنواعها المختلفة مع ضمان ثباتها وسلامة توصيلاتها الكهربائية، واختيار التصاميم المناسبة لمساحاتك.</p>
+                        <a href="tel:0577274716" class="service-link">
+                            <span>اطلب الخدمة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- خدمة 5 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="5.jpeg" alt="اصلاح التماس">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-fire-extinguisher"></i>
+                        </div>
+                        <h3>إصلاح التماس</h3>
+                        <p>نتعامل مع جميع حالات التماس الكهربائي باستخدام أجهزة الكشف الحديثة لحل المشكلة من جذورها وضمان عدم تكرارها.</p>
+                        <a href="tel:0577274716" class="service-link">
+                            <span>اطلب الخدمة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- خدمة 6 -->
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="6.jpeg" alt="تمديدات كهربائية">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h3>تمديدات كهربائية</h3>
+                        <p>تمديدات كهربائية إضافية للمنازل والمكاتب مع مراعاة الجماليات والسلامة، وتلبية جميع احتياجاتك الكهربائية.</p>
+                        <a href="tel:0577274716" class="service-link">
+                            <span>اطلب الخدمة</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن الشركة -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-container fade-in">
+                <div class="about-content">
+                    <h2>عن كهربائي شمال الرياض</h2>
+                    <p>نحن شركة متخصصة في تقديم الخدمات الكهربائية المتكاملة في شمال الرياض منذ أكثر من 15 عامًا. نقدم حلولاً كهربائية مبتكرة وآمنة تلبي جميع احتياجات العملاء.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>خبرة تزيد عن 15 عامًا</h4>
+                                <p>أكثر من 15 عامًا من الخبرة المتراكمة في مجال الخدمات الكهربائية.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>فريق فني مؤهل</h4>
+                                <p>فريق من الفنيين والمهندسين المعتمدين والحاصلين على شهادات تدريبية.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>ضمان على الأعمال</h4>
+                                <p>نقدم ضمانًا يصل إلى 5 سنوات على جميع أعمالنا لضمان راحة بالكم.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="tel:0577274716" class="btn btn-call">
+                        <i class="fas fa-phone"></i> اتصل بنا لمعرفة المزيد
+                    </a>
+                </div>
+                
+                <div class="about-image">
+                    <img src="7.jpeg" alt="عن كهربائي شمال الرياض">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الأعمال -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>معرض أعمالنا</h2>
+                <p>بعض المشاريع التي نفخر بتنفيذها في شمال الرياض</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="8.jpeg" alt="مشروع كهربائي 1">
+                    <div class="gallery-overlay">
+                        <h3>تأسيس كهرباء فيلا فاخرة</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="9.jpeg" alt="مشروع كهربائي 2">
+                    <div class="gallery-overlay">
+                        <h3>تشطيب كهربائي شقة دوبلكس</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item fade-in">
+                    <img src="10.jpeg" alt="مشروع كهربائي 3">
+                    <div class="gallery-overlay">
+                        <h3>تركيب ثريا فندقية كبيرة</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#" class="btn btn-call">
+                    <i class="fas fa-images"></i> عرض المزيد من الأعمال
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم لماذا تختارنا -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>لماذا تختار كهربائي شمال الرياض؟</h2>
+                <p>نقاط تميزنا التي تجعلنا الخيار الأمثل لجميع احتياجاتك الكهربائية</p>
+            </div>
+            
+            <div class="advantages-grid">
+                <div class="advantage-item fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>خبرة 15+ عامًا</h3>
+                    <p>أكثر من 15 عامًا من الخبرة المتراكمة في مجال الكهرباء، تنفيذ أكثر من 1200 مشروع ناجح.</p>
+                </div>
+                
+                <div class="advantage-item fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>فريق مؤهل ومعتمد</h3>
+                    <p>فريق من المهندسين والفنيين المعتمدين والحاصلين على شهادات تدريبية متخصصة.</p>
+                </div>
+                
+                <div class="advantage-item fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>ضمان على الأعمال</h3>
+                    <p>نقدم ضمانًا يصل إلى 5 سنوات على أعمالنا، مع متابعة دورية لضمان استمرارية الجودة.</p>
+                </div>
+                
+                <div class="advantage-item fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>خدمة 24/7</h3>
+                    <p>نعمل على مدار الساعة طوال أيام الأسبوع لتلبية احتياجاتك في حالات الطوارئ.</p>
+                </div>
+                
+                <div class="advantage-item fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>خدمات شاملة</h3>
+                    <p>نقدم جميع الخدمات الكهربائية تحت سقف واحد من التأسيس إلى الصيانة والتركيب.</p>
+                </div>
+                
+                <div class="advantage-item fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>أحدث التقنيات</h3>
+                    <p>نستخدم أحدث الأدوات والمعدات والتقنيات في تنفيذ جميع أعمالنا الكهربائية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصاءات -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid fade-in">
+                <div class="stat-item">
+                    <h3 data-count="15">0</h3>
+                    <p>سنة خبرة</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-count="1200">0</h3>
+                    <p>مشروع منفذ</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-count="98">0</h3>
+                    <p>رضا العملاء %</p>
+                </div>
+                <div class="stat-item">
+                    <h3 data-count="24">0</h3>
+                    <p>خدمة على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم مراجعات العملاء -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>قالوا عن خدماتنا</h2>
+                <p>آراء بعض عملائنا الكرام الذين استفادوا من خدماتنا الكهربائية</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- رأي 1 -->
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "تعاملت مع كهربائي شمال الرياض في تأسيس كهرباء الفيلا، وكان العمل في قمة الاحترافية. التزم الموعد المتفق عليه واستخدم مواد عالية الجودة. أنصح بهم لكل من يبحث عن كهربائي محترف."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="1.jpeg" alt="محمد العتيبي">
+                        </div>
+                        <div class="author-info">
+                            <h4>محمد العتيبي</h4>
+                            <p>مالك فيلا - حي النخيل</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- رأي 2 -->
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "بعد معاناة مع عدة كهربائيين، وجدت فريق كهربائي شمال الرياض. قاموا بحل مشكلة التماس الكهربائي في منزلي بشكل جذري وبأسعار معقولة. الخدمة كانت سريعة والمتابعة ممتازة."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="2.jpeg" alt="نورة القحطاني">
+                        </div>
+                        <div class="author-info">
+                            <h4>نورة القحطاني</h4>
+                            <p>ربة منزل - حي العليا</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- رأي 3 -->
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-text">
+                        "فريق محترف جدًا. قمت بطلب خدمة تركيب ثريا في منزلي، وكان التركيب دقيقًا وآمنًا. كما قدموا نصائح قيمة للعناية بالثريا. أشكرهم على احترافيتهم واهتمامهم بتفاصيل العمل."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="3.jpeg" alt="خالد الرشيد">
+                        </div>
+                        <div class="author-info">
+                            <h4>خالد الرشيد</h4>
+                            <p>مدير شركة - حي الملقا</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>أسئلة شائعة</h2>
+                <p>إجابات على أكثر الأسئلة التي يطرحها عملاؤنا حول خدماتنا الكهربائية</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <h4>ما هي مدة ضمان الخدمات التي تقدمونها؟</h4>
+                        <div class="faq-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نقدم ضمانًا على جميع خدماتنا يتراوح بين سنة إلى خمس سنوات حسب نوع الخدمة. تأسيس الكهرباء له ضمان 5 سنوات، بينما خدمات الصيانة والإصلاح لها ضمان سنة واحدة.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <h4>هل تعملون في جميع مناطق شمال الرياض؟</h4>
+                        <div class="faq-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، نحن نغطي جميع مناطق شمال الرياض بما في ذلك: الملقا، النخيل، الواحة، العقيق، الملك فهد، حطين، العليا، وغيرها من الأحياء.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <h4>كم تستغرق خدمة تأسيس الكهرباء لفيلا؟</h4>
+                        <div class="faq-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>مدة تأسيس الكهرباء لفيلا متوسطة المساحة (400-500 م²) تتراوح بين 10 إلى 15 يوم عمل، وذلك حسب تعقيد التصميم وعدد النقاط الكهربائية المطلوبة.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <h4>هل تقدمون خدمة طوارئ كهربائية؟</h4>
+                        <div class="faq-icon">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، نقدم خدمة طوارئ كهربائية على مدار الساعة طوال أيام الأسبوع. يمكنك الاتصال بنا في أي وقت للتعامل مع حالات الطوارئ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>اتصل بنا</h2>
+                <p>تواصل معنا للحصول على استشارة مجانية أو طلب خدمة كهربائية</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info fade-in">
+                    <h2>تواصل مع كهربائي شمال الرياض</h2>
+                    <p>نحن هنا لمساعدتك في جميع احتياجاتك الكهربائية. تواصل معنا عبر أي من الطرق التالية وسنكون سعداء بخدمتك.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>هاتف الاتصال</h4>
+                                <p>0577274716</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>واتساب</h4>
+                                <p>966577274716</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>الموقع</h4>
+                                <p>شمال الرياض، المملكة العربية السعودية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>ساعات العمل</h4>
+                                <p>24 ساعة طوال أيام الأسبوع</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form fade-in">
+                    <h3>أرسل لنا رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">نوع الخدمة المطلوبة</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">اختر الخدمة</option>
+                                <option value="تأسيس كهرباء">تأسيس كهرباء</option>
+                                <option value="تشطيب كهربائي">تشطيب كهربائي</option>
+                                <option value="صيانة عامة">صيانة عامة</option>
+                                <option value="تركيب ثريات">تركيب ثريات</option>
+                                <option value="اصلاح التماس">إصلاح التماس</option>
+                                <option value="تمديدات كهربائية">تمديدات كهربائية</option>
+                                <option value="تركيب انتركم">تركيب انتركم</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-call" style="width: 100%; padding: 18px;">
+                            <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>كهربائي <span>شمال الرياض</span></h3>
+                    <p>نقدم أفضل الخدمات الكهربائية في شمال الرياض بأعلى معايير الجودة والسلامة، مع ضمان على جميع أعمالنا وفريق فني مؤهل ومدرب على أحدث التقنيات.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-snapchat"></i>
+                        </a>
+                        <a href="https://wa.me/966577274716" class="social-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-services">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> تأسيس كهرباء</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> تشطيب كهربائي</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> صيانة عامة</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> تركيب ثريات</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> إصلاح التماس</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> تمديدات كهربائية</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> تركيب انتركم</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>معلومات الاتصال</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> شمال الرياض، المملكة العربية السعودية</p>
+                    <p><i class="fas fa-phone"></i> 0577274716</p>
+                    <p><i class="fab fa-whatsapp"></i> 966577274716</p>
+                    <p><i class="fas fa-envelope"></i> info@north-riyadh-electrician.com</p>
+                    <p><i class="fas fa-clock"></i> نعمل على مدار الساعة</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 كهربائي شمال الرياض - الريادة</p>
+                <div class="design-credit">
+                    تصميم وبرمجة بواسطة: <a href="https://gulf-marketing.com/" target="_blank">تسويق الخليج</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // كود الجافا سكريبت للحركات والتأثيرات
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثير التمرير للهيدر
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // القائمة المنوية للجوال
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+            
+            menuToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                if (mainNav.classList.contains('active')) {
+                    menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // إغلاق القائمة عند النقر على رابط
+            document.querySelectorAll('.main-nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // تأثير العد التنازلي للإحصاءات
+            const statNumbers = document.querySelectorAll('.stat-item h3');
+            let animated = false;
+            
+            function animateStats() {
+                if (animated) return;
+                
+                const statsSection = document.querySelector('.stats');
+                const statsPosition = statsSection.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (statsPosition < screenPosition) {
+                    statNumbers.forEach(stat => {
+                        const target = parseInt(stat.getAttribute('data-count'));
+                        const increment = target / 100;
+                        let current = 0;
+                        
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                stat.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                stat.textContent = Math.floor(current);
+                            }
+                        }, 20);
+                    });
+                    
+                    animated = true;
+                }
+            }
+            
+            // تأثير الظهور عند التمرير
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+                
+                animateStats();
+            }
+            
+            window.addEventListener('scroll', checkFade);
+            checkFade(); // تشغيل عند التحميل
+            
+            // الأسئلة الشائعة المتفجرة
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('.faq-icon i');
+                    
+                    // إغلاق جميع الإجابات الأخرى
+                    document.querySelectorAll('.faq-answer').forEach(item => {
+                        if (item !== answer && item.classList.contains('active')) {
+                            item.classList.remove('active');
+                            item.previousElementSibling.querySelector('.faq-icon i').className = 'fas fa-chevron-down';
+                        }
+                    });
+                    
+                    // فتح/إغلاق الإجابة الحالية
+                    answer.classList.toggle('active');
+                    if (answer.classList.contains('active')) {
+                        icon.className = 'fas fa-chevron-up';
+                    } else {
+                        icon.className = 'fas fa-chevron-down';
+                    }
+                });
+            });
+            
+            // تأثيرات الروابط
+            document.querySelectorAll('nav a, .footer-services a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // نموذج الاتصال
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // هنا يمكنك إضافة كود إرسال النموذج إلى الخادم
+                    alert('شكرًا لك! سنتواصل معك قريبًا.');
+                    contactForm.reset();
+                });
+            }
+            
+            // تأثيرات عند تحميل الصفحة
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
